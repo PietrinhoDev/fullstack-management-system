@@ -160,7 +160,7 @@ export default function Products() {
                     className="user-form"
                     onSubmit={editingProduct !== null ? handleUpdateProduct : handleCreateProduct}
                 >
-                    <h2>{editingProduct !== null ? "Editar produto" : "Novo produto"}</h2>        <h2>Novo produto</h2>
+                    <h2>{editingProduct !== null ? "Editar produto" : "Novo produto"}</h2>
 
                     <input
                         type="text"
