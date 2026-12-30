@@ -7,7 +7,7 @@ import Users from "../src/Pages/Users";
 import Products from "../src/Pages/Products";
 import Orders from "../src/Pages/Orders";
 
-import "./styles/index.css";
+import "../src/style.css";
 
 function App() {
     return (
