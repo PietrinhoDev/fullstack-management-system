@@ -1,9 +1,0 @@
-.dashboard-grid { display: flex; flex-wrap: wrap; gap: 18px; }
-.dashboard-card { flex: 1 1 220px; min-width: max-content; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
-.dashboard-card span { font-weight: 600; color: var(--muted); }
-.dashboard-card span::first-letter { text-transform: uppercase; }
-.dashboard-card span { display: block; }
-.dashboard-card h2 { margin: 12px 0 4px; font-size: clamp(28px, 3vw, 36px); white-space: nowrap; font-weight: 800; font-variant-numeric: tabular-nums; }
-.dashboard-card p { font-size: 13px; color: var(--muted); }
-.dashboard-card:last-child { background: var(--brand-dark); color: #fff; }
-.dashboard-card:last-child span { color: var(--accent); }
