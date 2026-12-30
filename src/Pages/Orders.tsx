@@ -20,6 +20,7 @@ type Product = {
     id: number;
     name: string;
     price: number;
+    stock: number;
 };
 
 export default function Orders() {
@@ -271,7 +272,7 @@ export default function Orders() {
                                         key={product.id}
                                         value={product.id}
                                     >
-                                        {product.name} — {product.price.toLocaleString(
+                                        {product.name} (estoque: {product.stock}) — {product.price.toLocaleString(
                                             "pt-BR",
                                             {
                                                 style: "currency",

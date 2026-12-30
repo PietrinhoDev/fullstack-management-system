@@ -23,8 +23,8 @@ export function registerProduct(req: Request, res: Response) {
         const { name, price, stock } = req.body;
 
         if (
-            !name ||
             typeof name !== "string" ||
+            !name.trim() ||
             !Number.isFinite(price) ||
             price <= 0 ||
             !Number.isInteger(stock) ||
