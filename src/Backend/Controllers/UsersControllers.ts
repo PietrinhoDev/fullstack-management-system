@@ -7,14 +7,21 @@ import {
     updateUser,
     deleteUser
 } from "../Models/UsersModels";
+import { getOrders } from "../Models/OrdersModels";
+
+// Valida nome e e-mail
+function isValidUser(name: unknown, email: unknown): boolean {
+    return typeof name === "string" && name.trim() !== "" &&
+        typeof email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+}
 
 // CREATE
 export function registerUser(req: Request, res: Response): void {
     const { name, email, password } = req.body;
 
-    if (!name || !email || !password) {
+    if (!isValidUser(name, email) || typeof password !== "string" || !password) {
         res.status(400).json({
-            message: "Preencha todos os campos."
+            message: "Informe nome, e-mail e senha válidos."
         });
         return;
     }
@@ -22,7 +29,7 @@ export function registerUser(req: Request, res: Response): void {
     try {
         const hashedPassword = bcrypt.hashSync(password, 10);
 
-        const result = createUser(name, email, hashedPassword);
+        const result = createUser(name.trim(), email.trim(), hashedPassword);
 
         res.status(201).json({
             message: "Usuário cadastrado!",
@@ -55,7 +62,7 @@ export function editUser(req: Request, res: Response): void {
     const id = Number(req.params.id);
     const { name, email } = req.body;
 
-    if (!Number.isInteger(id) || id <= 0 || !name || !email) {
+    if (!Number.isInteger(id) || id <= 0 || !isValidUser(name, email)) {
         res.status(400).json({
             message: "Dados inválidos."
         });
@@ -63,7 +70,7 @@ export function editUser(req: Request, res: Response): void {
     }
 
     try {
-        const result = updateUser(id, name, email);
+        const result = updateUser(id, name.trim(), email.trim());
 
         if (result.changes === 0) {
             res.status(404).json({
@@ -77,6 +84,13 @@ export function editUser(req: Request, res: Response): void {
         });
 
     } catch (error) {
+        if ((error as { code?: string }).code === "SQLITE_CONSTRAINT_UNIQUE") {
+            res.status(409).json({
+                message: "Este e-mail já está em uso."
+            });
+            return;
+        }
+
         res.status(500).json({
             message: "Erro ao atualizar usuário."
         });
@@ -95,6 +109,13 @@ export function removeUser(req: Request, res: Response): void {
     }
 
     try {
+        if (getOrders().some((order) => (order as { user_id: number }).user_id === id)) {
+            res.status(409).json({
+                message: "Este usuário tem pedidos. Exclua os pedidos antes."
+            });
+            return;
+        }
+
         const result = deleteUser(id);
 
         if (result.changes === 0) {

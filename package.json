@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint .",
     "preview": "vite preview",
-    "server": "nodemon --watch server.ts --ext ts --exec tsx server.ts"
+    "server": "nodemon --watch server.ts --watch src/Backend --watch src/DB --ext ts --exec tsx server.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
